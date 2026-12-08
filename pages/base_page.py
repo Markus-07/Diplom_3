@@ -144,6 +144,7 @@ class BasePage:
 
         return wait.until(read_texts)
 
+    @allure.step("Проверить успешность перетаскивания")
     def _drag_ok(self, success_check, timeout=3):
         if success_check is None:
             return False
@@ -152,6 +153,7 @@ class BasePage:
             return True
         except TimeoutException:
             return False
+
 
     @allure.step("Перетащить элемент {source_locator} на {target_locator}")
     def drag_and_drop(self, source_locator, target_locator, success_check=None):

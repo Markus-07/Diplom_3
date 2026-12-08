@@ -1,11 +1,8 @@
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
+
 import api
 from data import FEED_URL
 from pages.feed_page import FeedPage
-
-# Лента обновляется по websocket, номер приходит с задержкой
-WAIT_ORDER_IN_WORK = 20
 
 
 @allure.epic("Основная функциональность")
@@ -36,8 +33,6 @@ class TestOrderFeed:
         feed.open(FEED_URL)
         order_number = api.create_order(user["token"])
         expected = str(order_number).lstrip("0")
-        WebDriverWait(logged_in_driver, WAIT_ORDER_IN_WORK).until(
-            lambda d: expected in feed.work_list_numbers()
-        )
+        feed.wait_order_in_work(expected)
         assert expected in feed.work_list_numbers(), \
             f"Номер заказа {order_number} не появился в разделе «В работе»"
